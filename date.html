@@ -1,0 +1,413 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Date Invitation ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.container{
+    background:white;
+    width:90%;
+    max-width:650px;
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+    position:relative;
+    z-index:10;
+}
+
+.page{
+    display:none;
+}
+
+.active{
+    display:block;
+}
+
+h1{
+    color:#ff4d88;
+    margin-bottom:20px;
+}
+
+h2{
+    color:#ff6699;
+    margin-bottom:15px;
+}
+
+p{
+    margin:15px 0;
+    font-size:18px;
+}
+
+button{
+    border:none;
+    padding:12px 22px;
+    margin:8px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:16px;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.yes{
+    background:#ff4d88;
+    color:white;
+}
+
+.no{
+    background:#444;
+    color:white;
+}
+
+.option{
+    background:#ffe6ef;
+}
+
+input[type=text]{
+    width:80%;
+    padding:12px;
+    border-radius:10px;
+    border:1px solid #ddd;
+    margin-bottom:15px;
+    text-align:center;
+}
+
+.hearts{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+}
+
+.heart{
+    position:absolute;
+    font-size:24px;
+    animation:float 8s linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-100px);
+        opacity:0;
+    }
+}
+
+.slider{
+    width:80%;
+}
+
+.result{
+    text-align:left;
+    margin-top:20px;
+    background:#fff0f5;
+    padding:15px;
+    border-radius:10px;
+}
+
+#secret{
+    display:none;
+    margin-top:20px;
+    background:#fff0f5;
+    padding:15px;
+    border-radius:10px;
+}
+</style>
+</head>
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="container">
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+    <h1>❤️ Date Invitation ❤️</h1>
+    <h2>What's your name?</h2>
+
+    <input type="text" id="girlName" placeholder="Enter your name">
+
+    <br>
+
+    <button class="yes" onclick="startJourney()">
+        Continue ❤️
+    </button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+    <h1 id="welcomeText"></h1>
+
+    <p>Would you like to go on a date with me? 😍</p>
+
+    <button class="yes" onclick="nextPage('page3')">
+        Yes ❤️
+    </button>
+
+    <button class="no" onclick="showNoPage()">
+        No 🙈
+    </button>
+</div>
+
+<!-- NO PAGE -->
+<div id="noPage" class="page">
+    <h1>😂 Nice Try!</h1>
+
+    <p>You clicked No.</p>
+
+    <p>But every romantic website knows that was just a test 😜</p>
+
+    <p>Let's try again ❤️</p>
+
+    <button class="yes" onclick="nextPage('page2')">
+        Fine... Again 😆
+    </button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+    <h1>🌹 Choose Date Type</h1>
+
+    <button class="option" onclick="selectDate('Fancy Dinner 🍽️')">Fancy Dinner 🍽️</button>
+    <button class="option" onclick="selectDate('Cute Cafe ☕')">Cute Cafe ☕</button>
+    <button class="option" onclick="selectDate('Movie Night 🎬')">Movie Night 🎬</button>
+    <button class="option" onclick="selectDate('Sunset Walk 🌅')">Sunset Walk 🌅</button>
+</div>
+
+<!-- PAGE 4 -->
+<div id="page4" class="page">
+    <h1>🍕 Choose Food</h1>
+
+    <button class="option" onclick="selectFood('Pizza 🍕')">Pizza 🍕</button>
+    <button class="option" onclick="selectFood('Burger 🍔')">Burger 🍔</button>
+    <button class="option" onclick="selectFood('Pasta 🍝')">Pasta 🍝</button>
+    <button class="option" onclick="selectFood('Momos 🥟')">Momos 🥟</button>
+</div>
+
+<!-- PAGE 5 -->
+<div id="page5" class="page">
+    <h1>🍰 Dessert Time</h1>
+
+    <button class="option" onclick="selectDessert('Ice Cream 🍦')">Ice Cream 🍦</button>
+    <button class="option" onclick="selectDessert('Cake 🎂')">Cake 🎂</button>
+    <button class="option" onclick="selectDessert('Brownie 🍫')">Brownie 🍫</button>
+</div>
+
+<!-- PAGE 6 -->
+<div id="page6" class="page">
+    <h1>🎵 Music Choice</h1>
+
+    <button class="option" onclick="selectMusic('Bollywood 🎶')">Bollywood 🎶</button>
+    <button class="option" onclick="selectMusic('Romantic ❤️')">Romantic ❤️</button>
+    <button class="option" onclick="selectMusic('Lo-Fi 🌙')">Lo-Fi 🌙</button>
+</div>
+
+<!-- PAGE 7 -->
+<div id="page7" class="page">
+    <h1>😍 Excitement Level</h1>
+
+    <input
+        type="range"
+        min="0"
+        max="100"
+        value="50"
+        class="slider"
+        id="excitement"
+    >
+
+    <h2 id="levelText">Excited 😊</h2>
+
+    <br>
+
+    <button class="yes" onclick="showFinal()">
+        Continue ❤️
+    </button>
+</div>
+
+<!-- FINAL PAGE -->
+<div id="page8" class="page">
+
+    <h1>🎉 DATE CONFIRMED 🎉</h1>
+
+    <div class="result" id="summary"></div>
+
+    <br>
+
+    <h2>Compatibility Meter ❤️</h2>
+
+    <h1>100%</h1>
+
+    <br>
+
+    <button class="yes" onclick="showSecret()">
+        💌 Secret Message
+    </button>
+
+    <div id="secret">
+        <h3>
+            Out of all the people in the world,
+            you're the only one I wanted to send this to ❤️
+        </h3>
+
+        <br>
+
+        <p>
+            I can't wait to make beautiful memories together 🌹
+        </p>
+    </div>
+
+</div>
+
+</div>
+
+<script>
+
+let girlName="";
+let dateType="";
+let food="";
+let dessert="";
+let music="";
+
+function nextPage(id){
+    document.querySelectorAll('.page').forEach(p=>{
+        p.classList.remove('active');
+    });
+
+    document.getElementById(id).classList.add('active');
+}
+
+function startJourney(){
+
+    girlName=document.getElementById('girlName').value;
+
+    if(girlName===""){
+        alert("Please enter your name ❤️");
+        return;
+    }
+
+    document.getElementById('welcomeText').innerHTML=
+        `Hi ${girlName} ❤️`;
+
+    nextPage('page2');
+}
+
+function showNoPage(){
+    nextPage('noPage');
+}
+
+function selectDate(v){
+    dateType=v;
+    nextPage('page4');
+}
+
+function selectFood(v){
+    food=v;
+    nextPage('page5');
+}
+
+function selectDessert(v){
+    dessert=v;
+    nextPage('page6');
+}
+
+function selectMusic(v){
+    music=v;
+    nextPage('page7');
+}
+
+const slider=document.getElementById('excitement');
+const levelText=document.getElementById('levelText');
+
+slider.oninput=function(){
+
+    let val=this.value;
+
+    if(val<30){
+        levelText.innerHTML="Maybe 😐";
+    }
+    else if(val<70){
+        levelText.innerHTML="Excited 😊";
+    }
+    else{
+        levelText.innerHTML="OMG YES ❤️❤️❤️";
+    }
+}
+
+function showFinal(){
+
+    document.getElementById('summary').innerHTML=
+    `
+    <h3>🌹 Date Application Summary 🌹</h3>
+    <br>
+    <b>Name:</b> ${girlName}<br><br>
+    <b>Date Type:</b> ${dateType}<br><br>
+    <b>Food:</b> ${food}<br><br>
+    <b>Dessert:</b> ${dessert}<br><br>
+    <b>Music:</b> ${music}<br><br>
+    <b>Status:</b> APPROVED ✅<br><br>
+    <b>Valid:</b> Forever ❤️
+    `;
+
+    nextPage('page8');
+}
+
+function showSecret(){
+    document.getElementById('secret').style.display='block';
+}
+
+function createHeart(){
+
+    const heart=document.createElement('div');
+
+    heart.classList.add('heart');
+
+    heart.innerHTML='❤️';
+
+    heart.style.left=Math.random()*100+'vw';
+
+    heart.style.animationDuration=
+        (Math.random()*5+4)+'s';
+
+    document.getElementById('hearts')
+        .appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },9000);
+}
+
+setInterval(createHeart,500);
+
+</script>
+
+</body>
+</html>
+```
